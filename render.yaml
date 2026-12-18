@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: devpilot-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: TASK_MODE
+        value: thread
+      - key: MODEL_PROVIDER
+        value: offline
+      - key: EMBEDDINGS
+        value: hash
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: PUBLIC_URL
+        sync: false

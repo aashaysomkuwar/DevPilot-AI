@@ -1,0 +1,61 @@
+name: devpilot
+x-backend: &backend
+  build: ./backend
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://pilot:pilot@postgres:5432/devpilot
+    REDIS_URL: redis://redis:6379/0
+    TASK_MODE: celery
+    FASTEMBED_CACHE_PATH: /home/pilot/.cache/fastembed
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+  pids_limit: 192
+  mem_limit: 2g
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: devpilot
+      POSTGRES_USER: pilot
+      POSTGRES_PASSWORD: pilot
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pilot -d devpilot"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [queue:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    <<: *backend
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health')"]
+      timeout: 6s
+      interval: 6s
+      retries: 15
+  worker:
+    <<: *backend
+    command: ["celery", "-A", "app.worker:queue", "worker", "--pool=solo", "--loglevel=WARNING", "--without-mingle", "--without-gossip"]
+    depends_on:
+      api: {condition: service_healthy}
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:5173:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  database:
+  queue:
