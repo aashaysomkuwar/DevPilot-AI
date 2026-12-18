@@ -1,0 +1,1088 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DevPilot",
+    "description": "Start a session with POST /api/session. Send cookies and X-DevPilot: 1 on writes. Chat uses newline-delimited JSON. Approval is bound to one verified patch.",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "parameters": [
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session": {
+      "post": {
+        "summary": "Bootstrap",
+        "description": "Start an isolated guest demo or recover the current login.",
+        "operationId": "bootstrap_api_session_post",
+        "parameters": [
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/github": {
+      "get": {
+        "summary": "Login",
+        "operationId": "login_api_auth_github_get",
+        "parameters": [
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/callback": {
+      "get": {
+        "summary": "Callback",
+        "operationId": "callback_api_auth_callback_get",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "State"
+            }
+          },
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "summary": "Logout",
+        "operationId": "logout_api_logout_post",
+        "parameters": [
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/account": {
+      "delete": {
+        "summary": "Remove Account",
+        "operationId": "remove_account_api_account_delete",
+        "parameters": [
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/repos": {
+      "get": {
+        "summary": "Repositories",
+        "operationId": "repositories_api_repos_get",
+        "parameters": [
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Connect",
+        "operationId": "connect_api_repos_post",
+        "parameters": [
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Import"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/repos/{rid}": {
+      "delete": {
+        "summary": "Disconnect",
+        "operationId": "disconnect_api_repos__rid__delete",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Detail",
+        "operationId": "detail_api_repos__rid__get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/repos/{rid}/refresh": {
+      "post": {
+        "summary": "Refresh",
+        "description": "Reset the example or re-index new and changed GitHub blobs.",
+        "operationId": "refresh_api_repos__rid__refresh_post",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/repos/{rid}/file": {
+      "get": {
+        "summary": "Read File",
+        "operationId": "read_file_api_repos__rid__file_get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Path"
+            }
+          },
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/repos/{rid}/search": {
+      "get": {
+        "summary": "Results",
+        "operationId": "results_api_repos__rid__search_get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 400,
+              "title": "Q"
+            }
+          },
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/repos/{rid}/chat": {
+      "post": {
+        "summary": "Chat",
+        "description": "Stream NDJSON records containing sources, text deltas and a completion ID.",
+        "operationId": "chat_api_repos__rid__chat_post",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ask"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/repos/{rid}/jobs": {
+      "post": {
+        "summary": "Start",
+        "operationId": "start_api_repos__rid__jobs_post",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Run"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/repos/{rid}/jobs/{jid}": {
+      "get": {
+        "summary": "Status",
+        "operationId": "status_api_repos__rid__jobs__jid__get",
+        "parameters": [
+          {
+            "name": "jid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Jid"
+            }
+          },
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/repos/{rid}/jobs/{jid}/decision": {
+      "post": {
+        "summary": "Decide",
+        "description": "Approve the exact tested artifact once, or reject it. GitHub writes require publish.",
+        "operationId": "decide_api_repos__rid__jobs__jid__decision_post",
+        "parameters": [
+          {
+            "name": "jid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Jid"
+            }
+          },
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/repos/{rid}/inspect": {
+      "post": {
+        "summary": "Inspect Source",
+        "description": "Run static checks and, when enabled, grounded review for one Python module.",
+        "operationId": "inspect_source_api_repos__rid__inspect_post",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "x-devpilot",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required on POST and DELETE requests.",
+              "default": "1",
+              "title": "X-Devpilot"
+            },
+            "description": "Required on POST and DELETE requests."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Inspection"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Ask": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 2,
+            "title": "Question"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "Ask"
+      },
+      "Decision": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "reject",
+              "apply",
+              "publish"
+            ],
+            "title": "Action"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Digest"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action",
+          "digest"
+        ],
+        "title": "Decision"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Import": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 3,
+            "title": "Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "Import"
+      },
+      "Inspection": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 360,
+            "minLength": 1,
+            "title": "Path"
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 2,
+            "title": "Question",
+            "default": "Check for incorrect behavior and edge cases."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "title": "Inspection"
+      },
+      "Run": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "test",
+              "fix"
+            ],
+            "title": "Action"
+          },
+          "issue": {
+            "type": "string",
+            "maxLength": 600,
+            "title": "Issue",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "Run"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "debugpy",
+      "request": "launch",
+      "name": "DevPilot API",
+      "module": "uvicorn",
+      "cwd": "${workspaceFolder}/backend",
+      "args": [
+        "app.main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--no-access-log"
+      ],
+      "justMyCode": true
+    },
+    {
+      "type": "node-terminal",
+      "request": "launch",
+      "name": "DevPilot UI",
+      "cwd": "${workspaceFolder}/frontend",
+      "command": "npm run dev -- --host localhost --port 5173 --strictPort"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "DevPilot",
+      "configurations": ["DevPilot API", "DevPilot UI"],
+      "stopAll": true
+    }
+  ]
+}

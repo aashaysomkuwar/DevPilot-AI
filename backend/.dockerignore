@@ -1,0 +1,9 @@
+.env*
+*.sqlite*
+**/__pycache__
+*.db
+.venv
+runtime
+tests/
+.pytest_cache
+.ruff_cache
