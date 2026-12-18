@@ -1,0 +1,60 @@
+name: Deploy reviewed build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify checks for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --json conclusion --jq '.[0].conclusion')" = success
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Release API on Render
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
+        run: |
+          set -eu
+          : "${RENDER_API_KEY:?}" "${RENDER_SERVICE_ID:?}"
+          url="https://api.render.com/v1/services/$RENDER_SERVICE_ID/deploys"
+          auth="Authorization: Bearer $RENDER_API_KEY"
+          id=$(curl -fsS "$url" -H "$auth" -H 'Content-Type: application/json' -d "{\"commitId\":\"$GITHUB_SHA\"}" | jq -er .id)
+          for i in $(seq 1 80); do
+            state=$(curl -fsS "$url/$id" -H "$auth" | jq -er .status)
+            case "$state" in
+              live) exit 0 ;;
+              *failed*|canceled|deactivated) exit 1 ;;
+            esac
+            sleep 12
+          done
+          exit 1
+      - name: Deploy UI to an existing Vercel project
+        env:
+          API_ORIGIN: ${{ vars.API_ORIGIN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          set -eu
+          : "${VERCEL_ORG_ID:?}" "${VERCEL_PROJECT_ID:?}" "${VERCEL_TOKEN:?}"
+          python scripts/configure_vercel.py "$API_ORIGIN"
+          cd frontend
+          npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
+      - name: Check site and proxy
+        env:
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+        run: |
+          curl -fsS "$PUBLIC_URL/api/health" | jq -e '.status == "ok"'
+          curl -fsS "$PUBLIC_URL/api/openapi.json" | jq -e '.info.title == "DevPilot"'
+          curl -fsS "$PUBLIC_URL" | grep -q DevPilot
