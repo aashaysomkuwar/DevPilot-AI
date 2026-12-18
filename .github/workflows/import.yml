@@ -1,0 +1,27 @@
+name: Publish reviewed DevPilot sources
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'aashaysomkuwar/DevPilot-AI' && github.actor == 'aashaysomkuwar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify archive, restore reviewed tree, and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '147dccd5b03440304038fb1fbc75f56644ff63128c58c4cb0ac1e00dcd113b97  devpilot-source.tar.gz' | sha256sum --check --strict
+          tar --extract --gzip --file=devpilot-source.tar.gz --no-same-owner
+          git rm -- devpilot-source.tar.gz
+          git add -- .
+          GIT_INDEX_FILE="$RUNNER_TEMP/product.index" git read-tree "$(git write-tree)"
+          GIT_INDEX_FILE="$RUNNER_TEMP/product.index" git rm -qr --cached -- .github
+          test "$(GIT_INDEX_FILE="$RUNNER_TEMP/product.index" git write-tree)" = 'ce1743d7e8a6ab60fba9a77ca30e6c1fa872a53e'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish the reviewed DevPilot application, tests and guides'
+          git push origin HEAD:main
